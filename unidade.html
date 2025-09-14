@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidade Centro - Clínica Vida+</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+          <header>
+        <nav class="menu-sticky">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="agendar.html">Agendar</a></li>
+                <li><a href="medico.html">Médico</a></li>
+                <li><a href="contato.html">Contatos</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="unidade.html">Unidade</a></li>
+            </ul>
+        </nav>
+      </header>
+    <main class="unidade-container">
+        <h1>Unidade Centro</h1>
+        
+        <!-- Imagem da fachada -->
+        <figure>
+            <img src="./img/fachada-da-clinica.jpg" alt="Fachada da Unidade" width="95%">
+            <figcaption>Nossa unidade no coração da cidade</figcaption>
+        </figure>
+
+        <!-- Tabela de médicos -->
+        <section class="medicos-unidade">
+            <h2>Médicos desta unidade</h2>
+            <table>
+                <tr>
+                    <th>Médico</th>
+                    <th>Especialidade</th>
+                    <th>Horário</th>
+                </tr>
+                <tr>
+                    <td>Dr. Borgonove</td>
+                    <td>Cardiologia</td>
+                    <td>Seg a Sex, 8h-12h</td>
+                </tr>
+                
+                 <tr>
+                   <td>Dr. Jhonatan</td>
+                   <td>Dermatologia</td>
+                   <td>Ter e Qui, 14h-18h</td>
+                </tr>
+
+                <tr>
+                  <td>Dra. Bruno</td>
+                  <td>Ortopedia</td>
+                  <td>Seg a Sex, 8h-15h</td>
+               </tr>
+
+                <tr>
+                  <td>Dra. Marcia</td>
+                  <td>Pediatria</td>
+                  <td>Seg a Sex, 7h-13h</td>
+               </tr>
+
+                <tr>
+                  <td>Dra. Carol</td>
+                  <td>Ginecologia</td>
+                  <td>Seg a Sex, 8h-17h</td>
+               </tr>
+
+
+            </table>
+        </section>
+
+        <!-- Formulário de avaliação -->
+        <form class="avaliacao-form">
+            <h2>Avalie nossa unidade</h2>
+            <label for="nome">Seu nome:</label>
+            <input type="text" id="nome" required>
+
+            <label for="nota">Nota geral:</label>
+            <meter id="nota" min="0" max="10" value="8">8/10</meter>
+
+            <label for="comentario">Comentário:</label>
+            <textarea id="comentario"></textarea>
+
+            <button type="submit">Enviar avaliação</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Clínica Vida+</p>
+    </footer>
+</body>
+</html>

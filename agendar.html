@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Consulta - Clínica Vida+</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <!-- Inicio -->
+    <header>
+        <nav class="menu-sticky">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="agendar.html">Agendar</a></li>
+                <li><a href="medico.html">Médico</a></li>
+                <li><a href="contato.html">Contatos</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="unidade.html">Unidade</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Agendar Consulta</h1>
+
+        <!-- Barra de Progresso -->
+        <progress id="progresso" value="0" max="100"></progress>
+
+        <form id="form-agendamento">
+        <!-- Nome -->
+         <label for="nome">Nome completo:</label>
+         <input type="text" id="nome" name="nome" required>
+
+         <!-- Email -->
+         <label for="email">Email:</label>
+         <input type="text" id="email" name="email" required>
+
+         <!-- Telefone -->
+         <label for="telefone">Telefone:</label>
+         <input type="tel" id="telefone" name="telefone" required>
+
+         <!-- Sintomas -->
+         <label for="sintomas">Descreva seus sintomas:</label>
+         <textarea id="sintomas" name="sintomas"></textarea>
+
+         <!-- Sugestões de Especialidades -->
+         <div id="sugestao-especialidades" style="display: none;">
+            <p>Sugestão: <span id="texto-sugestao"></span></p>
+            
+        </div>
+        <!-- Escolhas da  Especialidade -->
+         <label for="especialidade">Especialidade médica:</label>
+         <select id="especialidade" name="especialidade" >
+
+           <option value="">Selecione...</option>
+           <option value="cardiologia">Cardiologia</option>
+           <option value="dermatologia">Dermatologia</option>
+           <option value="pediatria">Pediatria</option>
+           <option value="ortopedia">Ortopedia</option>
+           <option value="ginecologia">Ginecologia</option>
+
+         </select>
+          <!-- Data e Hora-->
+          <label for="data">Data:</label>
+          <input type="date" id="data" name="data" required>
+
+          <label for="hora">Hora:</label>
+          <input type="time" id="hora" name="hora" required>
+
+          <!-- Medidor de Satisfação -->
+          <label for="satisfacao">Nível de urgência:</label>
+          <meter id="satisfacao" min="0" max="10" value="5">5/10</meter>
+
+          <!-- Botão de Envio -->
+          <button type="submit">Agendar</button>
+            
+        </form>
+        <!--- Caixa dde Diálogo (Dialog) -->
+        <dialog id="dialog-confirmacao">
+            <h2>Consulta Agendada!</h2>
+            <p id="mensagem-confirmacao"></p>
+            <button onclick="fecharDialog()">Fechar</button>
+        </dialog>
+ </main>
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2025 Clínica Vida+</p>
+    </footer>
+    <script> 
+        // Sugestão de especialidades baseada nos sintomas
+        const sintomasInput = document.getElementById('sintomas');
+        const sugestaoDiv = document.getElementById('sugestao-especialidades');
+        const textoSugestao = document.getElementById('texto-sugestao');
+
+        sintomasInput.addEventListener('input', function() {
+            const texto = this.value.toLowerCase();
+            let especialidade = '';
+
+            if (texto.includes('coração') || 
+            texto.includes('pressão') || texto.includes('dor no peito')) {
+                especialidade = 'Cardiologia';
+            }  else if (texto.includes('pele') || texto.includes('mancha') || texto.includes('coceira')) {
+              especialidade = 'Dermatologia';
+            } else if (texto.includes('criança') || texto.includes('infantil')) {
+              especialidade = 'Pediatria';    
+            } else if (texto.includes('osso') || texto.includes('fratur') || texto.includes('dor nas costas')) {
+               especialidade = 'Ortopedia'; 
+            } else if(texto.includes('gravidez') || texto.includes('menstruação') || texto.includes('ginecologico')) {
+                especialidade = 'Ginecologia';
+            }
+
+            if (especialidade) {
+                textoSugestao.textContent = especialidade;
+                sugestaoDiv.style.display = 'block';
+            } else {
+                sugestaoDiv.style.display = 'none';
+            }
+        });
+           
+        // Simulação de envio 
+        document.getElementById('form-agendamento') .addEventListener('submit', function(e){
+            e.preventDefault();
+            const dialog = document.getElementById('dialog-confirmacao');
+            const mensagem = document.getElementById('mensagem-confirmacao');
+
+            mensagem.textContent = `Olá, ${document.getElementById('nome').value}! Sua consulta foi agendada para ${document.getElementById ('data').value} às ${ document.getElementById('hora').value}.`;
+            dialog.showModal();
+        });
+
+        function fecharDialog() {
+        document.getElementById('dialog-confirmacao').close(); 
+
+        }
+    </script>
+</body>
+</html>
